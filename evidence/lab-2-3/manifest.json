@@ -1,7 +1,7 @@
 {
   "lab": "2.3",
-  "captured_at_utc": "2026-12-02T03:42:25Z",
-  "git_commit": "29e8fbc3e79c004fb0f32950c68379afbd8f1c53",
+  "captured_at_utc": "2026-12-02T03:55:37Z",
+  "git_commit": "148cc2cad2e99a84196566c3c8d5b63d2f218e8f",
   "uncommitted_code_changes": false,
   "tofu_version": "OpenTofu v1.12.6",
   "data_bucket": "cgep-lab-dev-data-4b86187b",

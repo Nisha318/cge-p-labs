@@ -28,6 +28,7 @@ capture() {
   local out="$EVIDENCE_DIR/live-${role}-${check}.json"
   local result
   result="$(aws s3api "$call" --bucket "$bucket" --output json)"
+  result="${result//$'\r'/}"
   if [ -z "$result" ]; then
     result='{"_capture_note": "empty API response: setting not configured"}'
   fi
