@@ -1,0 +1,6 @@
+{
+    "LoggingEnabled": {
+        "TargetBucket": "cgep-lab-dev-logs-4b86187b",
+        "TargetPrefix": "access-logs/"
+    }
+}
