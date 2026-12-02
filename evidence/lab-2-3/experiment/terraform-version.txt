@@ -1,0 +1,7 @@
+Terraform v1.16.2
+on windows_amd64
++ provider registry.terraform.io/hashicorp/aws v5.100.0
++ provider registry.terraform.io/hashicorp/random v3.9.1
+
+Your version of Terraform is out of date! The latest version
+is 1.16.5. You can update by downloading from https://developer.hashicorp.com/terraform/install
