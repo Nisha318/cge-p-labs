@@ -1,0 +1,20 @@
+{
+  "createTime": "2026-12-13T23:42:12.008333876Z",
+  "destroyScheduledDuration": "2592000s",
+  "name": "projects/cgep-lab-nm-2026/locations/us-central1/keyRings/cgep-lab-dev-dev-data-nm26-ring/cryptoKeys/cgep-lab-dev-dev-data-nm26-key",
+  "nextRotationTime": "2027-03-13T23:42:12.935500Z",
+  "primary": {
+    "algorithm": "GOOGLE_SYMMETRIC_ENCRYPTION",
+    "createTime": "2026-12-13T23:42:12.008333876Z",
+    "generateTime": "2026-12-13T23:42:12.008333876Z",
+    "name": "projects/cgep-lab-nm-2026/locations/us-central1/keyRings/cgep-lab-dev-dev-data-nm26-ring/cryptoKeys/cgep-lab-dev-dev-data-nm26-key/cryptoKeyVersions/1",
+    "protectionLevel": "SOFTWARE",
+    "state": "ENABLED"
+  },
+  "purpose": "ENCRYPT_DECRYPT",
+  "rotationPeriod": "7776000s",
+  "versionTemplate": {
+    "algorithm": "GOOGLE_SYMMETRIC_ENCRYPTION",
+    "protectionLevel": "SOFTWARE"
+  }
+}
