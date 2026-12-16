@@ -154,8 +154,11 @@ All files are in `evidence/lab-2-4/`.
 | `attestation.json` | The module's attestation output after apply |
 | `live-bucket.json` | GCP's own description of the deployed bucket |
 | `live-key.json` | GCP's own description of the deployed key |
+| `manifest.json` | Capture time, code commit, tool version, and the bucket and key the set describes |
+| `SHA256SUMS` | SHA-256 hashes of every JSON file in the folder |
 
 The last two are additions beyond the guide. The attestation is built from the module's inputs, so the live files give an independent record of what actually exists.
+No state snapshot was captured before teardown. The manifest was written three days after the capture and says so.
 
 ![Evidence folder](images/lab-2-4/09-evidence-folder.png)
 
@@ -188,9 +191,23 @@ For financial services, the CMEK row also relates to GLBA Safeguards Rule 16 CFR
 
 ## Cleanup
 
-[Replace this section after the destroy. Record the result of `terraform destroy` on the dev consumer, add screenshot 10, and note that the key ring remains and the key is in scheduled destruction.]
+I ran `terraform destroy` on the dev consumer. 
 
 ![Destroy complete](images/lab-2-4/10-destroy-complete.png)
+
+Two checks afterward confirmed the state. The bucket returned a 404, and key version 1 showed `DESTROY_SCHEDULED`.
+
+![Post-destroy check](images/lab-2-4/11-post-destroy-check.png)
+
+Cloud KMS never deletes key rings or keys. Destroying a key schedules its versions for destruction after a waiting period, and the key ring stays in the project permanently. That is why the module's resource names are permanent, and a redo of this lab needs a new name suffix. The prod and negative consumers were never applied, so nothing from them exists.
+
+## Known limitations
+
+- Soft delete runs at the provider default of 7 days, and the module does not set it (visible in the bucket protection screenshot).
+- Versioning is on with no lifecycle rule for noncurrent versions, so old versions accumulate. The console flagged this.
+- The required labels apply to the bucket only. The KMS key carries none.
+- The module configures no access logging.
+- The module has no version tag, so evidence cannot yet say which release of it was deployed.
 
 ## What I would do next
 
@@ -199,3 +216,5 @@ For financial services, the CMEK row also relates to GLBA Safeguards Rule 16 CFR
 - Add Organization Policy constraints for uniform access, public access prevention, and CMEK so the floor holds for buckets created outside the module
 - Write a Rego policy in Chapter 3 that reads the attestation and blocks a plan that cannot produce it
 - Cite the module and its evidence in an OSCAL component in Chapter 6
+- Add access logging, a lifecycle rule for noncurrent versions, and labels on the key
+- Tag the module with a version and capture the apply log and state diff in Lab 2.5

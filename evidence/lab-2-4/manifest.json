@@ -1,0 +1,11 @@
+{
+  "lab": "2.4",
+  "cloud": "gcp",
+  "captured_at_utc": "2026-12-13T23:58:09Z",
+  "git_commit": "c29ee41bdc6023b9c28003eb1f50e0ffca57ea1e",
+  "uncommitted_code_changes": true,
+  "manifest_written_after_capture": true,
+  "terraform_version": "Terraform v1.17.1",
+  "bucket": "cgep-lab-dev-dev-data-nm26",
+  "kms_key": "projects/cgep-lab-nm-2026/locations/us-central1/keyRings/cgep-lab-dev-dev-data-nm26-ring/cryptoKeys/cgep-lab-dev-dev-data-nm26-key"
+}
